@@ -72,5 +72,9 @@ security:
             jwt: ~
 
     access_control:
+        # the catalogue can be read without an account
+        - { path: ^/api/(books|categories|media_objects|docs|contexts), roles: PUBLIC_ACCESS, methods: [GET, HEAD] }
+        # uploaded files become public, so only administrators may add them
+        - { path: ^/api/media_objects, roles: ROLE_ADMIN }
         - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
         - { path: ^/api, roles: IS_AUTHENTICATED_ANONYMOUSLY } # Allows accessing the Swagger UI

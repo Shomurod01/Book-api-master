@@ -14,7 +14,7 @@ class UserFactory
     {
     }
 
-    public function create(string $email, string $password,int $age): User
+    public function create(string $email, string $password, ?int $age = null): User
     {
         $user = new User();
         $user->setEmail($email);

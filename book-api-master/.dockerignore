@@ -1,0 +1,8 @@
+.git
+.env.local
+config/jwt
+docker/mysql
+public/media/*
+public/bundles
+var
+vendor
