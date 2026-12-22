@@ -81,7 +81,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 		),
 		new GetCollection(
 			uriTemplate: 'users/adults',
-			controller: UserGetAdultsAction::class
+			controller: UserGetAdultsAction::class,
+			security: "is_granted('ROLE_ADMIN')",
 		),
         new Post(
             uriTemplate: 'users/auth/refreshToken',

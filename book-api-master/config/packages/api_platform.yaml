@@ -1,7 +1,7 @@
 api_platform:
-    title: 'Project name'
-    description: 'Project description'
-    version: '0.0.1'
+    title: 'Book API'
+    description: 'Books, categories and cover pictures. Reading is open to everyone. To add or change books, create a user with POST /api/users, sign in with POST /api/users/auth, then press Authorize and enter the word Bearer, a space and the accessToken from the answer.'
+    version: '1.0.0'
 
     mapping:
         paths: ['%kernel.project_dir%/src/Entity']

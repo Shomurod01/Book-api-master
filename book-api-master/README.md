@@ -78,3 +78,16 @@ clear caches, change owner of ./var and ./public/media folders to www-data, will
 For use Json Web Token system you must create private and public keys. 
 They are have already created when you install project. You can re-create them with:<br>  
 ```bin/console ask:generate:jwtKeys```
+
+## Public demo
+
+`Dockerfile` builds one container with Apache, PHP and SQLite. It creates its own
+database with sample books every time it starts:
+
+```bash
+docker build -t book-api .
+docker run -p 8080:8080 book-api
+```
+
+Then open http://localhost:8080. Reading books, categories and pictures needs no
+account. Changing them needs a user, and uploading pictures needs `ROLE_ADMIN`.

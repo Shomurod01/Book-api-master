@@ -60,6 +60,7 @@
 		
 		#[Vich\UploadableField(mapping: 'media_object', fileNameProperty: 'filePath')]
 		#[Assert\NotNull(groups: ['media_object_create'])]
+		#[Assert\Image(maxSize: '5M', mimeTypes: ['image/jpeg', 'image/png', 'image/webp'], groups: ['media_object_create'])]
 		public ?File $file = null;
 		
 		#[ORM\Column(nullable: true)]
